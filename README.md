@@ -1,5 +1,24 @@
 # dsh-model-guard
 
+## English
+
+A one-line notice above the composer input. When the current Session is routed to a provider that is not DeepSeek's own — anything other than `deepseek-account` (DeepSeek account login) or `deepseek-official` (DeepSeek API key) — it renders
+
+> ⚠ This goes to a third party: xdpool / deepseek-v4-pro  [Details ▾]
+
+and renders nothing otherwise, so it is invisible on DeepSeek routes. "Details" expands the full text: this Session's content is sent to that provider, do not paste API keys, passwords or tokens, this is only a warning and it does not block sending, and how to switch back.
+
+It reads the host's public `modelSelection` Session projection (`{ next, lastUsed }`, where `next` is a just-made, not-yet-sent choice) and looks at `provider` only. It adds a single slot item at `conversation.input.dock` (`id: model-guard`, `order: 60`), styles it with host theme tokens, makes no network requests, does not read other plugins' DOM, and changes no host component; disabling the bundle rolls it back completely.
+
+What it does not do:
+
+- It only warns a person. It does not block sending, rewrite the model request, or scan what you pasted. The real safeguard is still: do not paste secrets into a third-party provider's Session.
+- It cannot warn before the first message of a new Session. When nothing has been switched or sent yet the projection is empty, and the plugin renders nothing rather than guessing; the check starts once the first request has been written back. So if the default model is set to a third-party provider, the first message of a new Session is sent with no notice.
+- The provider id only says which adapter the request is sent through. It does not verify that adapter's real baseURL, so an official route with a rewritten baseURL is not detected.
+- Subagent Sessions are judged on their own route; the main Session does not light up because a subagent used a third-party provider.
+
+## 中文
+
 输入框上方的一条提醒：**当前会话的模型不是 DeepSeek 官方的 route** 时，显示
 
 > ⚠ 内容将发往第三方：xdpool / deepseek-v4-pro  〔详情 ▾〕
