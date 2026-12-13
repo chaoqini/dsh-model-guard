@@ -1,0 +1,5 @@
+# dsh-model-guard —— 只做一件事：非官方模型时在输入框下方给一条警示。
+# 宿主半边是空实现，全部工作在 client.js（读 modelSelection 投影并渲染）。
+- insert:
+    - id: model-guard
+      name: dsh-model-guard

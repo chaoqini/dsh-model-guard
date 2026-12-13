@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Official model guard",
+    "description": "Shows a warning above the composer whenever this Session is routed to a provider other than DeepSeek's own routes, so API keys and other secrets are never pasted into a third-party model."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "官方模型提醒",
+    "description": "当前会话使用的不是 DeepSeek 官方 route 时，在输入框上方给出一条警示，避免把 API Key 等敏感信息发给第三方模型。"
+  }
+}
