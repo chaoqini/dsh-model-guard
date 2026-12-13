@@ -2,7 +2,7 @@
   "name": "dsh-model-guard",
   "version": "0.1.0",
   "type": "module",
-  "description": "Warns under the composer whenever the current Session is routed to a model that is not from the DeepSeek account, so credentials never get pasted into a third-party provider.",
+  "description": "Shows a notice above the composer when the current Session is routed to a model that is not from the DeepSeek account, so you can tell a third-party provider is about to receive this Session's content.",
   "license": "MIT",
   "author": "chaoqini",
   "keywords": [
