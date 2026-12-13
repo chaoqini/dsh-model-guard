@@ -6,6 +6,14 @@
 
 官方模型时什么都不渲染，所以平时完全看不见。点「详情」展开完整说明：本会话内容会发送给该提供商、请勿粘贴 API Key / 密码 / 令牌、这只是提醒不会阻止发送、以及怎么切回官方模型。
 
+![输入框上方的第三方提醒](screenshots/screenshot-1.png)
+
+展开「详情」：
+
+![展开详情后的完整说明](screenshots/screenshot-2.png)
+
+> 上面两张是界面示意（interface mockup），用来说明位置与文案；实际颜色取自宿主主题 token，深浅色主题下自动跟随。
+
 ## 判断规则
 
 读宿主公开的 `modelSelection` Session 投影（`{ next, lastUsed }`；`next` 是「刚切换、还没发送」的选择，宿主 wire 是 `next = pending ?? lastUsed`），只看 `provider`：
